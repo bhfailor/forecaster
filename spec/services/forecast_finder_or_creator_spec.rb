@@ -98,7 +98,7 @@ RSpec.describe ForecastFinderOrCreator, type: :service do
         expect(newly_created_forecast.zip_code).to eq(existing_forecast.zip_code)
         expect(newly_created_forecast.weather).to eq(existing_forecast.weather)
         expect(newly_created_forecast.forecast_at).to eq(existing_forecast.forecast_at)
-        expect(service.forecast).to_not eq(existing_forecast)
+        expect(service.forecast.id).to_not eq(existing_forecast.id)
         expect(service.errors).to_not be_present
       end
     end

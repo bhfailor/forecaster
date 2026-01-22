@@ -45,7 +45,7 @@ class ForecastFinderOrCreator
   end
 
   def duplicate_of(forecast)
-    Forecast.new(
+    Forecast.create!(
       address: @address,
       zip_code: forecast.zip_code,
       weather: forecast.weather,
