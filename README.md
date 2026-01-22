@@ -7,22 +7,91 @@ There are 3 sections to this document:
 
 Details are added to each section below
   
-1. How to run the application
+# How to run the application
 
-* Ruby version
+## Ruby version
+```
+brucefailor@Bruces-MacBook-Pro forecaster % ruby -v
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [arm64-darwin24]
+```
 
-* System dependencies
+## System dependencies
+Two APIs are used.
 
-* Configuration
+[smartystreets](https://github.com/smartystreets/smartystreets-ruby-sdk) was used to (1) validate addresses and
+(2) provide zip codes for input to the API that provides the weather data.
 
-* Database creation
+[visualcrossing](https://www.visualcrossing.com/account/) was used to obtain the weather data
 
-* Database initialization
+## Configuration
+ENV vars need to be made available to the app for the API calls to work.  I set them in my `.zshrc`
+```
+# ENV vars
+export SMARTY_AUTH_ID="your-smarty-auth-id"
+export SMARTY_AUTH_TOKEN="yourSmartyAuthToken"
+export VC_KEY="yourVisualCrossingKey"
+```
 
-* How to run the test suite
 
-* Services (job queues, cache servers, search engines, etc.)
+## Database creation
+```
+brucefailor@Bruces-MacBook-Pro forecaster % bundle exec rails db:create
+Created database 'storage/development.sqlite3'
+Created database 'storage/test.sqlite3'
+```
 
-* Deployment instructions
+## Database initialization
+```
+brucefailor@Bruces-MacBook-Pro forecaster % bundle exec rails db:migrate
+== 20260121225006 CreateForecasts: migrating ==================================
+-- create_table(:forecasts)
+   -> 0.0008s
+== 20260121225006 CreateForecasts: migrated (0.0008s) =========================
 
-* ...
+== 20260122035604 AddForecastAtToForecasts: migrating =========================
+-- add_column(:forecasts, :forecast_at, :datetime)
+   -> 0.0010s
+== 20260122035604 AddForecastAtToForecasts: migrated (0.0010s) ================
+```
+
+## How to run the test suite
+```
+brucefailor@Bruces-MacBook-Pro forecaster % bundle exec rspec spec
+***************.........................*.*
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) ForecastsHelper add some examples to (or delete) /Users/brucefailor/projects/TEKsystems/forecaster/spec/helpers/forecasts_helper_spec.rb
+     # Not yet implemented
+     # ./spec/helpers/forecasts_helper_spec.rb:14
+[...]
+  17) forecasts/show renders attributes in <p>
+     # Temporarily skipped with xit
+     # ./spec/views/forecasts/show.html.erb_spec.rb:13
+
+
+Finished in 1.04 seconds (files took 0.96466 seconds to load)
+43 examples, 0 failures, 17 pending
+```
+
+## Services (job queues, cache servers, search engines, etc.)
+The 2 APIs are described above under [System dependencies](https://github.com/bhfailor/forecaster/edit/main/README.md#system-dependencies)
+
+## Deployment instructions
+```
+brucefailor@Bruces-MacBook-Pro forecaster % bundle exec rails s
+=> Booting Puma
+=> Rails 8.1.2 application starting in development
+=> Run `bin/rails server --help` for more startup options
+Puma starting in single mode...
+* Puma version: 7.1.0 ("Neon Witch")
+* Ruby version: ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [arm64-darwin24]
+*  Min threads: 3
+*  Max threads: 3
+*  Environment: development
+*          PID: 62489
+* Listening on http://127.0.0.1:3000
+* Listening on http://[::1]:3000
+Use Ctrl-C to stop
+```
+then visit `http://localhost:3000/forecasts` in a browser
