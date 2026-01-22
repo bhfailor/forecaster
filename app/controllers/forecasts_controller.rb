@@ -22,15 +22,17 @@ class ForecastsController < ApplicationController
 
   # POST /forecasts or /forecasts.json
   def create
-    @forecast = Forecast.new(forecast_params)
+    result = ForecastFinderOrCreator.call(address: forecast_params[:address])
 
     respond_to do |format|
-      if @forecast.save
+      if result.succeeded?
+        @forecast = result.forecast
         format.html { redirect_to @forecast, notice: "Forecast was successfully created." }
         format.json { render :show, status: :created, location: @forecast }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @forecast.errors, status: :unprocessable_entity }
+        @forecast = Forecast.last
+        format.html { redirect_to @forecast, notice: "Forecast was not created: #{result.errors.join(', ')}" }
+        format.json { render json: result.errors, status: :unprocessable_entity }
       end
     end
   end

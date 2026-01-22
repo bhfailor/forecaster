@@ -1,6 +1,19 @@
-<p style="color: green"><%= notice %></p>
+<p style="color: black"><%= notice %></p>
   <div>
     <h2>Forecast Content</h2>
     <p><%= @content %></p>
+  </div>
+  <div>
+    <h3>New Forecast</h3>
+    <%= form_with(model: Forecast.new) do |form| %>
+      <div>
+        <%= form.label :address, style: "display: block" %>
+        <%= form.text_field :address %>
+      </div>
+      <br/>
+      <div>
+        <%= form.submit %>
+      </div>
+    <% end %>
   </div>
 </div>
