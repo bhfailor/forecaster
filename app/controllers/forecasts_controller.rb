@@ -1,9 +1,9 @@
 class ForecastsController < ApplicationController
-  before_action :set_forecast, only: %i[ show edit update destroy ]
+  before_action :set_forecast, only: %i[ show ]
 
   # GET /forecasts or /forecasts.json
   def index
-    @forecasts = Forecast.all
+    redirect_to_show_page
   end
 
   # GET /forecasts/1 or /forecasts/1.json
@@ -13,11 +13,12 @@ class ForecastsController < ApplicationController
 
   # GET /forecasts/new
   def new
-    @forecast = Forecast.new
+    redirect_to_show_page
   end
 
   # GET /forecasts/1/edit
   def edit
+    redirect_to_show_page
   end
 
   # POST /forecasts or /forecasts.json
@@ -27,11 +28,11 @@ class ForecastsController < ApplicationController
     respond_to do |format|
       if result.succeeded?
         @forecast = result.forecast
-        format.html { redirect_to @forecast, notice: "Forecast was successfully created." }
+        format.html { redirect_to @forecast, notice: "Forecast was successfully found or created." }
         format.json { render :show, status: :created, location: @forecast }
       else
         @forecast = Forecast.last
-        format.html { redirect_to @forecast, notice: "Forecast was not created: #{result.errors.join(', ')}" }
+        format.html { redirect_to @forecast, notice: "Forecast was not found or created: #{result.errors.join(', ')}" }
         format.json { render json: result.errors, status: :unprocessable_entity }
       end
     end
@@ -39,25 +40,12 @@ class ForecastsController < ApplicationController
 
   # PATCH/PUT /forecasts/1 or /forecasts/1.json
   def update
-    respond_to do |format|
-      if @forecast.update(forecast_params)
-        format.html { redirect_to @forecast, notice: "Forecast was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @forecast }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @forecast.errors, status: :unprocessable_entity }
-      end
-    end
+    redirect_to_show_page
   end
 
   # DELETE /forecasts/1 or /forecasts/1.json
   def destroy
-    @forecast.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to forecasts_path, notice: "Forecast was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
-    end
+    redirect_to_show_page
   end
 
   private
@@ -69,5 +57,13 @@ class ForecastsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def forecast_params
       params.expect(forecast: [ :address, :weather, :zip_code ])
+    end
+
+    def redirect_to_show_page
+      @forecast = Forecast.last
+      respond_to do |format|
+        format.html { redirect_to @forecast, notice: "Last forecast" }
+        format.json { render :show, location: @forecast }
+      end
     end
 end
