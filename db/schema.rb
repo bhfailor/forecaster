@@ -10,10 +10,11 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_21_225006) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_22_035604) do
   create_table "forecasts", force: :cascade do |t|
     t.string "address"
     t.datetime "created_at", null: false
+    t.datetime "forecast_at"
     t.datetime "updated_at", null: false
     t.json "weather"
     t.string "zip_code"
