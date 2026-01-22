@@ -8,6 +8,7 @@ class ForecastsController < ApplicationController
 
   # GET /forecasts/1 or /forecasts/1.json
   def show
+    @content = ::ForecastContentBuilder.call(forecast: @forecast).content
   end
 
   # GET /forecasts/new
