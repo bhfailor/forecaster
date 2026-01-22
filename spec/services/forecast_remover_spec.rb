@@ -4,6 +4,10 @@ RSpec.describe ForecastRemover, type: :service do
   describe '.call' do
     let(:service) { described_class }
 
+    before do
+      Forecast.delete_all
+    end
+
     context 'when forecasts are older than 30 minutes' do
       it 'destroys forecasts with forecast column value greater than 30 minutes in the past' do
         old_forecast = Forecast.create!(forecast_at: 35.minutes.ago)
