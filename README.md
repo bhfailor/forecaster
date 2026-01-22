@@ -1,9 +1,13 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+There are 3 sections to this document:
+1. How to run the application
+2. Coding assignment requirements
+3. Additional discussion
 
-Things you may want to cover:
+Details are added to each section below
+  
+1. How to run the application
 
 * Ruby version
 
