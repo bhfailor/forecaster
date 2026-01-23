@@ -13,7 +13,6 @@ RSpec.describe "forecasts/new", type: :view do
     render
 
     assert_select "form[action=?][method=?]", forecasts_path, "post" do
-
       assert_select "input[name=?]", "forecast[address]"
 
       assert_select "input[name=?]", "forecast[weather]"

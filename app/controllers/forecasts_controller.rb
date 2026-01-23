@@ -1,4 +1,6 @@
 class ForecastsController < ApplicationController
+  WORKING_ADDRESS = "263 E 14th St, Idaho Falls, ID"
+
   before_action :set_forecast, only: %i[ show ]
 
   # GET /forecasts or /forecasts.json
@@ -51,7 +53,8 @@ class ForecastsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_forecast
-      @forecast = Forecast.find(params.expect(:id))
+      @forecast = Forecast.find_by(id: params.expect(:id)) ||
+        ForecastFinderOrCreator.call(address: WORKING_ADDRESS).forecast
     end
 
     # Only allow a list of trusted parameters through.
@@ -60,7 +63,8 @@ class ForecastsController < ApplicationController
     end
 
     def redirect_to_show_page
-      @forecast = Forecast.last
+      @forecast = Forecast.last ||
+        ForecastFinderOrCreator.call(address: WORKING_ADDRESS).forecast
       respond_to do |format|
         format.html { redirect_to @forecast, notice: "Last forecast" }
         format.json { render :show, location: @forecast }
