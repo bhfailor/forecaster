@@ -95,3 +95,57 @@ Puma starting in single mode...
 Use Ctrl-C to stop
 ```
 then visit `http://localhost:3000/forecasts` in a browser
+
+# Coding assignment requirements
+These are the requirements that I tried to address with this app.
+- [x] Ruby on Rails app
+- [x] Accept an address as input -- assume a US address
+- Display weather forecast details to the user in the UI
+- [x] at minimum the current temperature
+- bonus
+- [x] retrieve high and low temperatures
+- [x] retrieve extended forecast
+- [x] cache the forecast details for 30 minute by zip code
+- [x] display indicator if result is pulled from cache (e.g. when the forecast was last updated, X minutes ago)
+- [x] README file giving system requirements in the repo
+- [ ] 2-3 hours to complete (I took longer than this)
+- [x] 72 hours of clock time
+- [x] RSpec unit tests
+- [x] Comments and documentation in the code as well as in the README
+
+# Additional discussion
+## Include Decomposition of objects in documentation and Naming Conventions
+I basically encapsulated all the information in the `Forecast` model, e.g. the datetime that the weather measurement was made as 
+`forecast_at`, the zip code of the weather measurement as `zip_code`, and the weather measurement content itself as `weather`.
+I used a number of POROs to perform different tasks as indicated by their names
+- `forecast_content_builder.rb`  Build the weather content for the UI
+- `forecast_finder_or_creator.rb`  Either identify and existing record that matches the zip code or create a new one
+- `forecast_remover.rb`  Remove records for which the weather content is over 30 minutes old, i.e. stale
+- `weather_getter.rb`  Pull weather data for a zip code from the API
+- `zip_code_getter.rb`  Validate and address and pull the corresponding zip code from the API
+  
+## Design patterns and Encapsulation
+As stated above used POROs to perform specific actions.  Also passed a single instance variable to the UI.
+
+## Scalability considerations
+Conserve db size by removing stale records and reusing records if the zip code matches.  This also reduces the
+number of API calls.
+
+## Code Re-Use
+Used the scaffold command to generate the `Forecast` model, controller, views, and specs.  Then adapted the generated
+code for the specific workflow that was needed.
+
+## What next?
+What other improvments might be made?
+
+### RSpec tests expanded
+- Use the `VCR` gem for recording and playing back API responses
+- end-to-end system tests
+
+### Industry Best Practices 
+- develop on the same hardware used in production, e.g. AWS Lightsail
+- testing in production-like environment with compiled assets and caching (that comes with rails)
+
+### Ensure live deployments are robust and resilient to breakages
+- deploy Honeybadger or an equivalent to capture and report errors in real time
+- deploy New Relic or equivalent to track health, e.g. see which db queries are taking the longest
